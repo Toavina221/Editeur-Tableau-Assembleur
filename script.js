@@ -235,11 +235,21 @@ function assemble(){
 
   // --- Aligned ---
   let aligned="\n\\[\n\\left.\n\\begin{aligned}\n";
-  lines.forEach(line=>{
+lines.forEach(line=>{
     if(/\\begin\{.*?\}/.test(line)){ 
       aligned+=" & "+line+"\n";
-    } else { 
-      aligned+=" & "+formatLineGrouped(line)+" \\\\\n"; 
+    } else {
+      const formatted = formatLineGrouped(line);
+      const equalsIndex = formatted.indexOf("=");
+
+      if (equalsIndex !== -1) {
+        aligned += formatted.slice(0, equalsIndex).trimEnd()
+          + " &= "
+          + formatted.slice(equalsIndex + 1).trimStart()
+          + " \\\\\n";
+      } else {
+        aligned += " & " + formatted + " \\\\\n";
+      }
     }
   });
   aligned+="\\end{aligned}\n\\right.\n\\]";
