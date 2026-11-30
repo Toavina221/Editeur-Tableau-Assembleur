@@ -219,7 +219,10 @@ const arrayCode=document.getElementById("arrayCode");
 const arrayRender=document.getElementById("arrayRender");
 
 function assemble(){
-  let raw=assemblerInput.value.replace(/\$/g,"").trim();
+ let raw = assemblerInput.value
+  .replace(/\$/g, "")
+  .replace(/\\\(|\\\)/g, "")
+  .trim();
   if(!raw) { 
     assemblerCode.innerHTML="";
     assemblerRender.innerHTML="";
