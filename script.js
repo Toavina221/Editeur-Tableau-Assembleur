@@ -205,7 +205,7 @@ function generateLatex(){
     latex+="\n";
   }
   latex+="\\end{array}";
-  latexBox.innerText="\n$\n"+latex+"\n$";
+  latexBox.innerText="\n\\[\n"+latex+"\n\\]";
   try{ katex.render(latex, latexRender, {throwOnError:false}); } catch(e){ latexRender.innerHTML="<span style='color:red'>Erreur</span>"; }
 }
 
@@ -231,7 +231,7 @@ function assemble(){
   let lines=raw.split(/\n/).map(l=>l.trim()).filter(l=>l!=="");
 
   // --- Aligned ---
-  let aligned="\n$\n\\left.\n\\begin{aligned}\n";
+  let aligned="\n\\[\n\\left.\n\\begin{aligned}\n";
   lines.forEach(line=>{
     if(/\\begin\{.*?\}/.test(line)){ 
       aligned+=" & "+line+"\n";
@@ -239,12 +239,12 @@ function assemble(){
       aligned+=" & "+formatLineGrouped(line)+" \\\\\n"; 
     }
   });
-  aligned+="\\end{aligned}\n\\right.\n$";
+  aligned+="\\end{aligned}\n\\right.\n\\]";
   assemblerCode.innerHTML=aligned;
   try{ katex.render(aligned.replace(/\$/g,""), assemblerRender, {throwOnError:false}); } catch(e){ assemblerRender.innerHTML="<span style='color:red'>Erreur</span>"; }
 
   // --- Array ---
-  let arr="$\\begin{array}{c}\n";
+  let arr="\\[\\begin{array}{c}\n";
   lines.forEach(line=>{
     if(/\\begin\{array\}/.test(line)){ 
       arr+=" & "+line+"\n";
@@ -252,7 +252,7 @@ function assemble(){
       arr+=formatLineGrouped(line)+" \\\\\n"; 
     }
   });
-  arr+="\\end{array}$";
+  arr+="\\end{array}\\]";
   arrayCode.innerHTML=arr;
   try{ katex.render(arr.replace(/\$/g,""), arrayRender, {throwOnError:false}); } catch(e){ arrayRender.innerHTML="<span style='color:red'>Erreur</span>"; }
 }
