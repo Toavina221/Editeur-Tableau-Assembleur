@@ -241,7 +241,7 @@ function assemble(){
   });
   aligned+="\\end{aligned}\n\\right.\n\\]";
   assemblerCode.innerHTML=aligned;
-  try{ katex.render(aligned.replace(/\$/g,""), assemblerRender, {throwOnError:false}); } catch(e){ assemblerRender.innerHTML="<span style='color:red'>Erreur</span>"; }
+  try{ katex.render(aligned.replace(/\\\[|\\\]/g,""), assemblerRender, {throwOnError:false}); } catch(e){ assemblerRender.innerHTML="<span style='color:red'>Erreur</span>"; }
 
   // --- Array ---
   let arr="\\[\\begin{array}{c}\n";
@@ -254,7 +254,7 @@ function assemble(){
   });
   arr+="\\end{array}\\]";
   arrayCode.innerHTML=arr;
-  try{ katex.render(arr.replace(/\$/g,""), arrayRender, {throwOnError:false}); } catch(e){ arrayRender.innerHTML="<span style='color:red'>Erreur</span>"; }
+ try{ katex.render(arr.replace(/\\\[|\\\]/g,""), arrayRender, {throwOnError:false}); } catch(e){ arrayRender.innerHTML="<span style='color:red'>Erreur</span>"; }
 }
 
 assemblerInput.addEventListener("input", assemble);
