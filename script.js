@@ -30,6 +30,12 @@ function formatToken(token){
 }
 
 function formatLineGrouped(line){
+    const words = line.match(/[A-Za-zÀ-ÖØ-öø-ÿ]+/g) || [];
+  const isPlainText = /^[A-Za-zÀ-ÖØ-öø-ÿ\s,.:;!?'"’]+$/.test(line);
+
+  if (isPlainText && words.filter(word => word.length > 1).length >= 2) {
+    return "\\text{ " + line + " }";
+  }
   if(/\\begin\{(array|aligned)\}/.test(line)) return "& " + line;
 
   const tokens = line.split(/(\\[a-zA-Z]+|{[^}]*}|[0-9]+|[=+\-*/^_{}()[\]]|\s+|[,.:;!?])/);
