@@ -221,6 +221,7 @@ const arrayRender=document.getElementById("arrayRender");
 function assemble(){
  let raw = assemblerInput.value
   .replace(/\$/g, "")
+  .replace(/\\frac/g, "\\cfrac")
   .replace(/\\\(|\\\)/g, "")
   .replace(/\\\[|\\\]/g, "")
   .trim();
