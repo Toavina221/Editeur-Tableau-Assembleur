@@ -1,4 +1,3 @@
-  
 :root {
   --primary-dark: #0a0e17;
   --secondary-dark: #121826;
@@ -6,13 +5,13 @@
   --accent-gold: #ffd700;
   --accent-gold-light: #ffe44d;
   --accent-blue: #5da1e7;
-  --accent-purple: #B384C9;
-  --accent-coral: #EF4765;
+  --accent-purple: #b384c9;
+  --accent-coral: #ef4765;
   --text-primary: #f5f5f5;
   --text-secondary: #b0b8c9;
   --border-color: #2a3446;
-  --success-green: #4CAF50;
-  --hover-transition: all 0.3s ease;
+  --success-green: #4caf50;
+  --hover-transition: 0.3s ease;
   --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
   --hover-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
 }
@@ -20,33 +19,19 @@
 * {
   box-sizing: border-box;
 }
-/* Solution avec délai d'activation */
-.tabs button, 
-.copy-btn, .clear-btn, .cut-btn,
-input[type="number"], select, textarea {
-  /* Pas de transition initiale */
-}
 
-/* Activez les transitions après chargement via JavaScript */
-body.transitions-enabled .tabs button,
-body.transitions-enabled .copy-btn,
-body.transitions-enabled .clear-btn,
-body.transitions-enabled .cut-btn,
-body.transitions-enabled input[type="number"],
-body.transitions-enabled select,
-body.transitions-enabled textarea {
-  transition: all 0.3s ease;
+html {
+  min-height: 100%;
 }
 
 body {
   margin: 0;
-  padding: 0;
-  height: 100vh;
-  font-family:  Cursive, Verdana, sans-serif;
+  min-height: 100vh;
+  font-family: "Trebuchet MS", Verdana, sans-serif;
   color: var(--text-primary);
   text-align: center;
   background-color: var(--primary-dark);
-  background-image: 
+  background-image:
     radial-gradient(circle at 15% 50%, rgba(29, 36, 51, 0.3) 0%, transparent 55%),
     radial-gradient(circle at 85% 30%, rgba(18, 24, 38, 0.4) 0%, transparent 55%),
     linear-gradient(160deg, var(--secondary-dark), var(--primary-dark));
@@ -55,83 +40,108 @@ body {
   overflow-x: hidden;
 }
 
-/* Amélioration des onglets */
+h1, h2, h3 {
+  margin-top: 0;
+  color: var(--text-primary);
+  line-height: 1.25;
+  letter-spacing: 0.02em;
+}
+
+h1 {
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+}
+
+h2 {
+  font-size: clamp(1.35rem, 3vw, 1.8rem);
+}
+
+/* Onglets */
 .tabs {
+  position: sticky;
+  top: 0;
+  z-index: 100;
   display: flex;
   justify-content: center;
-  background: linear-gradient(180deg, var(--secondary-dark), var(--tertiary-dark));
-  padding: 12px;
-  gap: 16px;
-  height: 60px;
+  align-items: center;
+  min-height: 64px;
+  padding: 10px 16px;
+  gap: 12px;
+  overflow-x: auto;
+  background: rgba(18, 24, 38, 0.94);
+  backdrop-filter: blur(12px);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   border-bottom: 1px solid var(--border-color);
 }
 
 .tabs button {
-  padding: 12px 28px;
-  border: none;
+  min-height: 44px;
+  flex: 0 0 auto;
+  padding: 10px 24px;
+  border: 1px solid transparent;
   border-radius: 12px;
   background: var(--tertiary-dark);
   color: var(--text-secondary);
   cursor: pointer;
-  font-size: 16px;
-  font-weight: 500;
+  font: 600 15px/1.2 inherit;
   letter-spacing: 0.3px;
   position: relative;
   overflow: hidden;
   box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition:
+    background var(--hover-transition),
+    color var(--hover-transition),
+    transform var(--hover-transition),
+    box-shadow var(--hover-transition),
+    border-color var(--hover-transition);
 }
 
 .tabs button::before {
-  content: '';
+  content: "";
   position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
-  transition: left 0.6s ease;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.12), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
 }
 
 .tabs button:hover {
-  background: rgba(42, 52, 70, 0.8);
+  background: rgba(42, 52, 70, 0.9);
   color: #fff;
   transform: translateY(-2px);
   box-shadow: var(--hover-shadow);
 }
 
 .tabs button:hover::before {
-  left: 100%;
+  transform: translateX(100%);
 }
 
 .tabs button.active {
   background: linear-gradient(135deg, var(--accent-gold), var(--accent-gold-light));
   color: #000;
-  font-weight: 600;
-  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.3);
+  box-shadow: 0 6px 20px rgba(255, 215, 0, 0.28);
   transform: translateY(-1px);
 }
 
 .tab-content {
   display: none;
   padding: 30px 20px;
-  animation: fadeIn 0.4s ease;
 }
 
 .tab-content.active {
   display: block;
+  animation: fadeIn 0.35s ease;
 }
 
 @keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
 /* Éditeur de tableau */
 .controls {
   margin: 20px auto;
-  padding: 20px;
-  background: var(--secondary-dark);
+  padding: 18px;
+  background: linear-gradient(145deg, var(--secondary-dark), var(--tertiary-dark));
   border-radius: 16px;
   max-width: 800px;
   box-shadow: var(--card-shadow);
@@ -139,37 +149,36 @@ body {
 }
 
 .controls label {
-  margin-left: 20px;
+  margin: 0 0 0 12px;
   color: var(--text-secondary);
   font-size: 15px;
 }
 
 input[type="number"], select {
   width: 80px;
-  padding: 10px 12px;
+  min-height: 44px;
+  padding: 8px 10px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
   text-align: center;
   font-size: 16px;
   background: var(--tertiary-dark);
   color: var(--accent-gold);
-  margin: 0 10px;
+  margin: 5px 8px;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: border-color var(--hover-transition), box-shadow var(--hover-transition);
 }
 
 input[type="number"]:focus, select:focus {
-  outline: none;
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18);
 }
 
-/* Tableau éditeur */
 #editorTable {
   border-collapse: separate;
-  border-spacing: 1px;
+  border-spacing: 2px;
   margin: 30px auto;
   border-radius: 12px;
-  overflow: hidden;
   box-shadow: var(--card-shadow);
 }
 
@@ -178,18 +187,27 @@ input[type="number"]:focus, select:focus {
   height: 50px;
   text-align: center;
   background: var(--tertiary-dark);
-  border: 4px solid var(--border-color);
-  padding: 8px;
-  transition: background-color 0.2s ease;
+  border: 2px solid var(--border-color);
+  border-radius: 6px;
+  padding: 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
 
 #editorTable td:hover {
-  background: rgba(93, 161, 231, 0.1);
+  background: rgba(93, 161, 231, 0.12);
+  border-color: var(--accent-blue);
+}
+
+#editorTable td:focus-within {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.18);
+  transform: scale(1.02);
 }
 
 #editorTable td input {
   width: 100%;
   height: 100%;
+  min-height: 38px;
   border: none;
   background: transparent;
   color: var(--text-primary);
@@ -207,33 +225,39 @@ input[type="number"]:focus, select:focus {
   gap: 20px;
 }
 
+.code-container,
+.render-container {
+  width: 48%;
+  border-radius: 16px;
+  box-shadow: var(--card-shadow);
+}
+
 .code-container {
   background: linear-gradient(145deg, var(--secondary-dark), var(--tertiary-dark));
-  border-radius: 16px;
   padding: 20px;
-  width: 48%;
   overflow-x: auto;
   position: relative;
   font-size: 16px;
   text-align: left;
-  box-shadow: var(--card-shadow);
   border: 1px solid var(--border-color);
+  transition: box-shadow var(--hover-transition), transform var(--hover-transition), border-color var(--hover-transition);
 }
 
 .code-container:hover {
+  border-color: rgba(255, 215, 0, 0.35);
   box-shadow: var(--hover-shadow);
-  transform: translateY(-4px);
+  transform: translateY(-3px);
 }
 
 .code-container code {
-  font-family: 'Fira Code', 'Courier New', monospace;
+  font-family: "Fira Code", "Courier New", monospace;
   white-space: pre;
   color: var(--text-secondary);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.55;
   display: block;
-  padding: 10px;
-  background: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  background: rgba(0, 0, 0, 0.24);
   border-radius: 8px;
   margin-top: 10px;
 }
@@ -241,16 +265,14 @@ input[type="number"]:focus, select:focus {
 .render-container {
   background: linear-gradient(145deg, var(--secondary-dark), var(--tertiary-dark));
   border: 2px solid var(--border-color);
-  border-radius: 16px;
   padding: 30px;
-  width: 48%;
   min-height: 200px;
   font-size: 18px;
   display: flex;
   justify-content: center;
   align-items: center;
-  box-shadow: var(--card-shadow);
   overflow: auto;
+  transition: border-color var(--hover-transition), box-shadow var(--hover-transition);
 }
 
 .render-container:hover {
@@ -260,29 +282,33 @@ input[type="number"]:focus, select:focus {
 
 /* Boutons */
 .copy-btn, .clear-btn, .cut-btn {
+  min-height: 44px;
   margin: 6px;
-  padding: 10px 20px;
-  border: none;
+  padding: 10px 18px;
+  border: 1px solid transparent;
   border-radius: 12px;
   cursor: pointer;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  transition: var(--hover-transition);
+  font-weight: 700;
+  letter-spacing: 0.35px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  transition:
+    background var(--hover-transition),
+    transform var(--hover-transition),
+    box-shadow var(--hover-transition);
 }
 
 .copy-btn:hover, .clear-btn:hover, .cut-btn:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px) rotate(-0.4deg);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.34);
 }
 
 .copy-btn:active, .clear-btn:active, .cut-btn:active {
-  transform: translateY(-1px);
+  transform: translateY(0) scale(0.98);
 }
 
 .copy-btn {
@@ -291,11 +317,11 @@ input[type="number"]:focus, select:focus {
 }
 
 .copy-btn:hover {
-  background: linear-gradient(135deg, #6cabf0, #15518f);
+  background: linear-gradient(135deg, #79b8f5, #15518f);
 }
 
 .cut-btn {
-  background: linear-gradient(135deg, var(--accent-purple), #391F5B);
+  background: linear-gradient(135deg, var(--accent-purple), #391f5b);
   color: #fff;
 }
 
@@ -304,7 +330,7 @@ input[type="number"]:focus, select:focus {
 }
 
 .clear-btn {
-  background: linear-gradient(135deg, var(--accent-coral), #FF9A5A);
+  background: linear-gradient(135deg, var(--accent-coral), #ff9a5a);
   color: #fff;
 }
 
@@ -312,10 +338,16 @@ input[type="number"]:focus, select:focus {
   background: linear-gradient(135deg, #f15979, #ffab73);
 }
 
-/* Zone de texte */
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Zone de texte */	extarea,
 textarea {
-  width: 90%;
-  border : 2px blue;
+  width: min(90%, 900px);
   height: 140px;
   border-radius: 12px;
   background: var(--tertiary-dark);
@@ -326,51 +358,90 @@ textarea {
   resize: vertical;
   margin: 20px auto;
   display: block;
-  font-family: 'Fira Code', 'Courier New', monospace;
+  font-family: "Fira Code", "Courier New", monospace;
   box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: border-color var(--hover-transition), box-shadow var(--hover-transition);
 }
 
 textarea:focus {
-  outline: blue;
   border-color: var(--accent-gold);
-  box-shadow: 0 0 0 2px rgba(255, 215, 0, 0.2), inset 0 2px 8px rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 0 3px rgba(255, 215, 0, 0.18), inset 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 /* Responsive */
 @media (max-width: 768px) {
+  .tabs {
+    justify-content: flex-start;
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .tabs button {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .tab-content {
+    padding: 20px 10px;
+  }
+
   .code-render {
     flex-direction: column;
     align-items: center;
   }
-  
-  .code-container, .render-container {
+
+  .code-container,
+  .render-container {
     width: 95%;
-    margin-bottom: 20px;
   }
-  
-  .tabs {
-    gap: 8px;
-    padding: 10px;
+
+  .code-container,
+  .render-container {
+    margin-bottom: 12px;
   }
-  
-  .tabs button {
-    padding: 10px 16px;
-    font-size: 14px;
-  }
-  
+
   .controls {
-    padding: 15px;
+    padding: 15px 10px;
   }
-  
+
   input[type="number"], select {
     margin: 5px;
+  }
+
+  #editorTable {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  #editorTable td {
+    min-width: 58px;
+  }
+
+  textarea {
+    width: 95%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
   }
 }
 
 /* Effets de focus visibles */
 :focus-visible {
-  outline: 2px solid var(--accent-gold);
-  outline-offset: 2px;
+  outline: 3px solid var(--accent-gold);
+  outline-offset: 3px;
+}
+
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: none;
 }
 
 /* Scrollbar personnalisée */
@@ -392,42 +463,3 @@ textarea:focus {
 ::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(135deg, var(--accent-gold-light), #6cabf0);
 }
-
- 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
- */
-
-
-
-
-
-
-
-
