@@ -218,6 +218,17 @@ const assemblerRender=document.getElementById("assemblerRender");
 const arrayCode=document.getElementById("arrayCode");
 const arrayRender=document.getElementById("arrayRender");
 
+function hasEqualsInsideBraces(line) {
+  let depth = 0;
+
+  for (const char of line) {
+    if (char === "{") depth++;
+    else if (char === "}") depth = Math.max(0, depth - 1);
+    else if (char === "=" && depth > 0) return true;
+  }
+
+  return false;
+}
 function assemble(){
  let raw = assemblerInput.value
   .replace(/\$/g, "")
@@ -244,14 +255,16 @@ lines.forEach(line=>{
       const formatted = formatLineGrouped(line);
       const equalsIndex = formatted.indexOf("=");
 
-      if (equalsIndex !== -1) {
-        aligned += formatted.slice(0, equalsIndex).trimEnd()
-          + " &= "
-          + formatted.slice(equalsIndex + 1).trimStart()
-          + " \\\\\n";
-      } else {
-        aligned += " & " + formatted + " \\\\\n";
-      }
+    if (hasEqualsInsideBraces(line)) {
+      aligned += " & " + formatted + " \\\\\n";
+    } else if (equalsIndex !== -1) {
+      aligned += formatted.slice(0, equalsIndex).trimEnd()
+        + " &= "
+        + formatted.slice(equalsIndex + 1).trimStart()
+        + " \\\\\n";
+    } else {
+      aligned += " & " + formatted + " \\\\\n";
+    }
     }
   });
   aligned+="\\end{aligned}\n\\right.\n\\]";
