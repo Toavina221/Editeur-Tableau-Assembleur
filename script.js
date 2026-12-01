@@ -222,6 +222,7 @@ function assemble(){
  let raw = assemblerInput.value
   .replace(/\$/g, "")
   .replace(/\\\(|\\\)/g, "")
+  .replace(/\\\[|\\\]/g, "")
   .trim();
   if(!raw) { 
     assemblerCode.innerHTML="";
